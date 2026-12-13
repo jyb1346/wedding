@@ -19,16 +19,16 @@
   // =========================================================
   const PERSONAL_MESSAGES = {
     "가족": {
-      to: "사랑하는 우리 가족에게",
-      body: "언제나 변함없는 사랑으로 저희를 지켜봐 주셔서\n진심으로 감사합니다.\n\n가족분들이 계셨기에 두 사람이\n이 자리에 설 수 있었습니다.\n따뜻한 봄날 정원에서 함께 웃으며 식사해요!"
+      to: "사랑하는 가족분들께",
+      body: "언제나 변함없는 사랑으로 저희를 지켜봐 주셔서\n진심으로 감사드립니다.\n\n가족분들의 따뜻한 보살핌이 있었기에\n두 사람이 오늘의 자리에 설 수 있었습니다.\n봄날의 정원에서 정성껏 모시며 인사 올리겠습니다."
     },
     "친구": {
-      to: "나의 소중한 친구에게",
-      body: "힘들 때나 기쁠 때나 늘 곁에 있어줘서\n정말 고마워.\n\n격식 있는 결혼식보다 너에게 고맙다고\n직접 말하고 싶어서 마련한 자리야.\n편하게 와서 맛있는 밥 먹고 오래 수다 떨다 가자!"
+      to: "소중한 친구에게",
+      body: "기쁠 때나 힘들 때나 한결같이 곁을 지켜주어\n진심으로 고마운 마음을 전합니다.\n\n서둘러 지나가는 예식보다 직접 고맙다고\n인사하고 싶어서 마련한 자리이니,\n편안한 마음으로 와서 오래 이야기 나누다 가기를 바랍니다."
     },
     "선생님": {
-      to: "함께 걸어온 동료 선생님께",
-      body: "바쁜 수업과 일상 속에서 늘 힘이 되어주셔서\n진심으로 감사합니다.\n\n새 출발하는 날, 선생님과 함께\n기쁨을 나누고 싶습니다.\n봄날 정원에서 편하게 쉬다 가세요!"
+      to: "함께 걸어온 선생님께",
+      body: "바쁜 일상 속에서도 늘 든든한 힘이 되어주셔서\n깊이 감사드립니다.\n\n두 사람이 새롭게 출발하는 뜻깊은 날,\n선생님을 모시고 기쁨을 나누고 싶습니다.\n봄날의 정원에서 편안한 저녁 시간 보내시기를 바랍니다."
     }
   };
 
@@ -383,6 +383,7 @@
 
     const gateOverlay = document.getElementById("gateOverlay");
     const openGateBtn = document.getElementById("openGateBtn");
+    const skipGateBtn = document.getElementById("skipGateBtn");
     const envelopeToEl = document.getElementById("envelopeTo");
     const ticketGuestEl = document.getElementById("ticketGuestName");
     const letterToEl = document.getElementById("letterTo");
@@ -390,20 +391,23 @@
 
     if (toParam) {
       const custom = PERSONAL_MESSAGES[toParam];
-      const greetingTitle = custom ? custom.to : `소중한 ${toParam}님께`;
+      const hasHonorific = /(님|선생님|부모님|어머님|아버님|가족|여러분|일동)$/.test(toParam);
+      const politeName = hasHonorific ? toParam : `${toParam} 님`;
+      const greetingTitle = custom ? custom.to : `소중한 ${politeName}께`;
 
       if (envelopeToEl) envelopeToEl.textContent = greetingTitle;
-      if (ticketGuestEl) ticketGuestEl.textContent = `${toParam} 님`;
+      if (ticketGuestEl) ticketGuestEl.textContent = politeName;
       if (letterToEl) letterToEl.textContent = greetingTitle;
 
       if (custom && letterBodyEl) {
         letterBodyEl.innerHTML = custom.body.replace(/\n/g, "<br />");
       } else if (letterBodyEl) {
         letterBodyEl.innerHTML =
-          `${toParam}님, 바쁜 일상 속에서도 늘 저희를 응원하고<br />` +
-          `아껴주셔서 진심으로 감사합니다.<br /><br />` +
-          `곁에 있어주신 덕분에 두 사람이 여기까지 올 수 있었습니다.<br />` +
-          `봄날의 작은 정원에서 직접 고맙다고 인사드리고 싶습니다.`;
+          `${politeName}, 바쁜 일상 속에서도 늘 따뜻한 마음으로<br />` +
+          `저희를 응원하고 아껴주셔서 깊이 감사드립니다.<br /><br />` +
+          `보내주신 격려 덕분에 두 사람이<br />` +
+          `오늘의 자리에 설 수 있었습니다.<br />` +
+          `봄날의 작은 정원에서 직접 감사의 인사를 올리고 싶습니다.`;
       }
     }
 
@@ -419,6 +423,17 @@
     fx.startBokeh();
 
     let isAnimating = false;
+    const gateTimers = [];
+
+    function finishGateImmediately() {
+      gateTimers.forEach((t) => clearTimeout(t));
+      const wrapper = document.querySelector(".invitation-wrapper");
+      if (wrapper) wrapper.classList.add("is-entering");
+      gateOverlay.classList.add("is-opened");
+      fx.stopBokeh();
+      document.body.style.overflow = "";
+      initScrollReveal();
+    }
 
     function openGate(ev) {
       if (isAnimating) return;
@@ -433,35 +448,45 @@
       fx.burst(ox, oy, 48, 38);
 
       // 2단계 (340ms): 3D 양문형 대문 활짝 오픈 + 뒤쪽 햇살 플레어 & 필기체 서명 실시간 드로잉
-      setTimeout(() => {
-        gateOverlay.classList.add("is-doors-opening");
-      }, 340);
+      gateTimers.push(
+        setTimeout(() => {
+          gateOverlay.classList.add("is-doors-opening");
+        }, 340)
+      );
 
       // 3단계 (1150ms & 2300ms): 부드러운 추가 꽃잎 흩날림
-      setTimeout(() => {
-        fx.burst(window.innerWidth * 0.5, window.innerHeight * 0.25, 22, 16);
-      }, 1150);
+      gateTimers.push(
+        setTimeout(() => {
+          fx.burst(window.innerWidth * 0.5, window.innerHeight * 0.25, 22, 16);
+        }, 1150)
+      );
 
-      setTimeout(() => {
-        fx.burst(window.innerWidth * 0.5, window.innerHeight * 0.35, 16, 12);
-      }, 2300);
+      gateTimers.push(
+        setTimeout(() => {
+          fx.burst(window.innerWidth * 0.5, window.innerHeight * 0.35, 16, 12);
+        }, 2300)
+      );
 
       // 4단계 (4150ms): Thank you 필기체 완성(약 2.1초) 후 2초간 여운을 두고 본문 입장
-      setTimeout(() => {
-        const wrapper = document.querySelector(".invitation-wrapper");
-        if (wrapper) wrapper.classList.add("is-entering");
-        gateOverlay.classList.add("is-opened");
-        fx.stopBokeh();
-        document.body.style.overflow = "";
-        initScrollReveal();
-      }, 4150);
+      gateTimers.push(
+        setTimeout(() => {
+          finishGateImmediately();
+        }, 4150)
+      );
+    }
+
+    if (skipGateBtn) {
+      skipGateBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        finishGateImmediately();
+      });
     }
 
     if (openGateBtn) {
       openGateBtn.addEventListener("click", openGate);
     }
     gateOverlay.addEventListener("click", (e) => {
-      if (e.target.closest("#openGateBtn")) return;
+      if (e.target.closest("#openGateBtn") || e.target.closest("#skipGateBtn")) return;
       openGate(e);
     });
   }
@@ -532,11 +557,11 @@
 
       if (summaryEl) {
         if (dayDiff > 0) {
-          summaryEl.innerHTML = `${WEDDING_CONFIG.groomName} ♥ ${WEDDING_CONFIG.brideName}의 결혼식이 <strong>D-${dayDiff}</strong> 남았습니다.`;
+          summaryEl.innerHTML = `${WEDDING_CONFIG.groomName} · ${WEDDING_CONFIG.brideName}의 예식까지 <strong>D-${dayDiff}</strong> 남았습니다.`;
         } else if (dayDiff === 0) {
-          summaryEl.innerHTML = `오늘은 ${WEDDING_CONFIG.groomName} ♥ ${WEDDING_CONFIG.brideName}의 <strong>D-Day</strong> 입니다.`;
+          summaryEl.innerHTML = `오늘은 ${WEDDING_CONFIG.groomName} · ${WEDDING_CONFIG.brideName}의 예식 <strong>D-Day</strong> 입니다.`;
         } else {
-          summaryEl.innerHTML = `${WEDDING_CONFIG.groomName} ♥ ${WEDDING_CONFIG.brideName}의 결혼식이 <strong>D+${Math.abs(dayDiff)}</strong> 지났습니다.`;
+          summaryEl.innerHTML = `${WEDDING_CONFIG.groomName} · ${WEDDING_CONFIG.brideName}의 예식으로부터 <strong>${Math.abs(dayDiff)}일</strong>이 지났습니다.`;
         }
       }
 
@@ -741,9 +766,9 @@
     if (!triggerBtn) return;
 
     const replies = [
-      "따뜻한 마음 전해 주셔서 감사합니다.\n4월 24일 정원에서 반갑게 맞이하겠습니다 ✿",
-      "그날 봄볕 아래서 맛있게 식사하며\n오래 이야기 나누어요!",
-      "소중한 발걸음 기다리고 있겠습니다.\n— 영배 · 나라 드림"
+      "따뜻한 축복의 마음을 보내주셔서 깊이 감사드립니다.\n4월 24일 봄날의 정원에서 정중히 모시겠습니다 ✿",
+      "귀한 걸음 기다리며 정성껏 준비하겠습니다.\n그날 저녁, 따뜻한 식사와 함께 반갑게 뵙겠습니다.",
+      "보내주신 응원과 사랑, 오래도록 잊지 않겠습니다.\n— 장영배 · 문나라 올림"
     ];
     let count = 0;
 
