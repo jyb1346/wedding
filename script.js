@@ -561,11 +561,11 @@
   // 5. 필름 사진첩 갤러리 및 모달(라이트박스)
   // =========================================================
   const GALLERY_ITEMS = [
-    { src: "images/KakaoTalk_20261015_094814823_19_보정.jpg", caption: "제주의 푸른 하늘 아래", pos: "center 45%" },
-    { src: "images/DSC09392_보정.jpg", caption: "숲길에서 마주 본 미소", pos: "center 40%" },
-    { src: "images/DSC09438_보정.jpg", caption: "황화코스모스 꽃밭 속에서", pos: "center 45%" },
-    { src: "images/DSC09672_보정.jpg", caption: "함께라면 무엇이든 즐거운 우리", pos: "center 45%" },
-    { src: "images/DSC09362_보정.jpg", caption: "나란히 걸어온 숲의 계절", pos: "center 68%" }
+    { src: "images/photo1.jpg", caption: "제주의 푸른 하늘 아래", pos: "center 45%" },
+    { src: "images/photo2.jpg", caption: "숲길에서 마주 본 미소", pos: "center 40%" },
+    { src: "images/photo3.jpg", caption: "황화코스모스 꽃밭 속에서", pos: "center 45%" },
+    { src: "images/photo4.jpg", caption: "함께라면 무엇이든 즐거운 우리", pos: "center 45%" },
+    { src: "images/photo5.jpg", caption: "나란히 걸어온 숲의 계절", pos: "center 68%" }
   ];
 
   function initGallery() {
