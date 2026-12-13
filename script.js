@@ -586,11 +586,11 @@
   // 5. 필름 사진첩 갤러리 및 모달(라이트박스)
   // =========================================================
   const GALLERY_ITEMS = [
-    { src: "images/photo1.jpg", caption: "제주의 푸른 하늘 아래", pos: "center 45%" },
-    { src: "images/photo2.jpg", caption: "숲길에서 마주 본 미소", pos: "center 40%" },
-    { src: "images/photo3.jpg", caption: "황화코스모스 꽃밭 속에서", pos: "center 45%" },
-    { src: "images/photo4.jpg", caption: "함께라면 무엇이든 즐거운 우리", pos: "center 45%" },
-    { src: "images/photo5.jpg", caption: "나란히 걸어온 숲의 계절", pos: "center 68%" }
+    { src: "images/photo1.jpg", caption: "억새 바람 부는 제주의 언덕", pos: "center 55%" },
+    { src: "images/photo2.jpg", caption: "작은 촛불 앞에서 나눈 축하", pos: "center 45%" },
+    { src: "images/photo3.jpg", caption: "고궁의 밤, 나란히 걸은 산책", pos: "center 48%" },
+    { src: "images/photo4.jpg", caption: "에메랄드빛 바다 위에서", pos: "center 58%" },
+    { src: "images/photo5.jpg", caption: "푸른 바닷속 함께 헤엄친 날", pos: "center 35%" }
   ];
 
   function initGallery() {
