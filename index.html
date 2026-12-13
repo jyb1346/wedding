@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>장영배 ♥ 문나라 · 감사의 정원으로 초대합니다</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 시네마틱 금빛 보케 & 입체 꽃잎 Canvas 레이어 -->
+  <canvas class="fx-canvas" id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- 최상단 금빛 독서 진행선 -->
+  <div class="reading-progress-bar" aria-hidden="true">
+    <div class="reading-progress-fill" id="readingProgressFill"></div>
+  </div>
+
+  <!-- =========================================================
+       구상안 A: 실크 리본 + 3D 양문형 초대장 시네마틱 입장 게이트
+       ========================================================= -->
+  <div class="gate-overlay" id="gateOverlay" role="dialog" aria-modal="true" aria-label="초대장 열기">
+    <div class="gate-frame">
+      <!-- 문 뒤에서 빛과 함께 그려지는 실시간 필기체 서명 레이어 -->
+      <div class="gate-reveal-backdrop" aria-hidden="true">
+        <div class="gate-sun-flare"></div>
+        <div class="gate-calligraphy">
+          <svg viewBox="0 0 320 96" xmlns="http://www.w3.org/2000/svg" class="calligraphy-svg">
+            <path
+              class="calligraphy-path path-1"
+              d="M32 34 C54 24, 92 20, 114 24 M72 24 C66 44, 58 66, 52 76"
+            />
+            <path
+              class="calligraphy-path path-2"
+              d="M84 30 C78 48, 72 64, 68 74 C76 58, 86 50, 94 52 C99 53, 94 68, 100 72 C106 75, 114 66, 119 58"
+            />
+            <path
+              class="calligraphy-path path-3"
+              d="M134 54 C124 50, 116 62, 120 70 C124 76, 134 68, 138 58 C136 66, 138 73, 145 71 C152 69, 158 58, 162 52 C158 62, 156 68, 154 72 C160 58, 168 50, 174 52 C179 54, 174 68, 180 71 C186 74, 194 64, 200 46"
+            />
+            <path
+              class="calligraphy-path path-4"
+              d="M206 28 C200 48, 194 64, 190 74 M214 52 C204 58, 198 62, 194 64 C202 64, 208 70, 216 73"
+            />
+            <path
+              class="calligraphy-path path-5"
+              d="M234 52 C230 62, 232 70, 238 70 C244 70, 250 60, 254 52 C248 68, 240 84, 230 88 C224 90, 224 82, 234 74 C246 66, 258 58, 268 54 C260 62, 260 72, 268 72 C276 72, 282 62, 276 54 C272 50, 266 54, 268 60 C274 64, 284 60, 290 52 C286 64, 288 72, 296 70 C302 68, 308 60, 312 52"
+            />
+          </svg>
+          <p class="calligraphy-names">장영배 &amp; 문나라</p>
+          <p class="calligraphy-sub">2027. 04. 24 · NUAGE GARDEN</p>
+        </div>
+      </div>
+
+      <!-- 3D 양문형 면지 커버 -->
+      <div class="gate-doors" aria-hidden="true">
+        <div class="gate-door gate-door-left">
+          <div class="door-inner-frame"></div>
+          <svg class="door-corner corner-tl" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 52 C8 24, 24 8, 52 8 M16 44 C18 28, 28 18, 44 16" fill="none" stroke="currentColor" stroke-width="1" />
+          </svg>
+          <svg class="door-corner corner-bl" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 8 C8 36, 24 52, 52 52 M16 16 C18 32, 28 42, 44 44" fill="none" stroke="currentColor" stroke-width="1" />
+          </svg>
+        </div>
+        <div class="gate-door gate-door-right">
+          <div class="door-inner-frame"></div>
+          <svg class="door-corner corner-tr" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+            <path d="M52 52 C52 24, 36 8, 8 8 M44 44 C42 28, 32 18, 16 16" fill="none" stroke="currentColor" stroke-width="1" />
+          </svg>
+          <svg class="door-corner corner-br" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+            <path d="M52 8 C52 36, 36 52, 8 52 M44 16 C42 32, 32 42, 16 44" fill="none" stroke="currentColor" stroke-width="1" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- 상단 수신인 인사말 (문 위에 정갈하게 배치) -->
+      <div class="gate-top-copy">
+        <p class="gate-eyebrow">A LETTER OF GRATITUDE · 2027. 04. 24</p>
+        <p class="gate-recipient" id="envelopeTo">소중한 당신께</p>
+        <p class="gate-sub">
+          곁을 지켜주신 마음에 깊이 감사드리며<br />
+          봄날의 작은 정원으로 초대합니다.
+        </p>
+      </div>
+
+      <!-- 입체 실크 리본 & 금박 왁스 실링 버튼 -->
+      <div class="gate-ribbon-system">
+        <span class="silk-band silk-band-left" aria-hidden="true"></span>
+        <span class="silk-band silk-band-right" aria-hidden="true"></span>
+        <span class="silk-tail silk-tail-left" aria-hidden="true"></span>
+        <span class="silk-tail silk-tail-right" aria-hidden="true"></span>
+
+        <button type="button" class="gate-seal-btn" id="openGateBtn" aria-label="실크 리본을 풀어 초대장 열기">
+          <span class="seal-halo" aria-hidden="true"></span>
+          <span class="seal-burst-ring" aria-hidden="true"></span>
+          <span class="seal-wax">
+            <span class="seal-shimmer" aria-hidden="true"></span>
+            <span class="seal-monogram">Y&amp;N</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- 하단 터치 안내 -->
+      <div class="gate-bottom-copy">
+        <p class="gate-cta">실링을 터치하여 리본을 풀어주세요</p>
+        <p class="gate-venue-tag">HANAM NUAGE GARDEN</p>
+      </div>
+    </div>
+  </div>
+
+  <main class="invitation-wrapper">
+    <!-- =========================================================
+         HERO: 비대칭 정원 에세이 북 커버
+         ========================================================= -->
+    <header class="hero-cover" id="cover">
+      <div class="hero-top-bar">
+        <span class="hero-issue">NUAGE GARDEN · ESSAY NO. 01</span>
+        <span class="hero-season">APRIL 2027</span>
+      </div>
+
+      <!-- 비대칭 타이틀 + 세로쓰기 날짜 -->
+      <div class="hero-editorial-grid">
+        <div class="hero-title-col">
+          <p class="hero-kicker">Thank you for being part of our story</p>
+          <h1 class="hero-names">
+            <span class="hero-name-line">장영배</span>
+            <span class="hero-and">&amp;</span>
+            <span class="hero-name-line">문나라</span>
+          </h1>
+          <p class="hero-lead">
+            고마운 분들을 작은 정원에 모시고<br />
+            따뜻한 감사의 마음을 전합니다.
+          </p>
+        </div>
+
+        <div class="hero-vertical-date" aria-label="2027년 4월 24일 토요일">
+          <span>2027</span>
+          <span class="v-dot">·</span>
+          <span>04</span>
+          <span class="v-dot">·</span>
+          <span>24</span>
+          <span class="v-day">SAT</span>
+        </div>
+      </div>
+
+      <!-- 대표 사진 영역 -->
+      <figure class="hero-photo-wrap">
+        <div class="hero-photo-stage">
+          <img
+            src="images/cover.jpg"
+            alt="장영배 문나라 웨딩 대표 사진"
+            class="cover-photo"
+          />
+        </div>
+      </figure>
+
+      <div class="hero-bottom-meta">
+        <span>2027. 04. 24 토요일 오후 5시 – 9시</span>
+        <span>하남 누아주가든</span>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         TICKET: 개인 맞춤 정원 초대권 (ADMIT ONE)
+         ========================================================= -->
+    <section class="section ticket-section reveal" aria-labelledby="ticket-heading">
+      <div class="garden-ticket">
+        <div class="ticket-main">
+          <div class="ticket-header">
+            <span class="ticket-brand">NUAGE GARDEN · PRIVATE INVITATION</span>
+            <span class="ticket-no">NO. 20270424</span>
+          </div>
+          <p class="ticket-guest-label">SPECIAL GUEST</p>
+          <h2 class="ticket-guest-name" id="ticket-heading">
+            <span id="ticketGuestName">소중한 당신</span>
+          </h2>
+          <p class="ticket-subtitle">
+            두 사람의 봄날에 가장 먼저 초대하고 싶은 분께<br />
+            감사의 마음을 담아<br />
+            이 초대권을 드립니다.
+          </p>
+        </div>
+
+        <div class="ticket-perforation" aria-hidden="true">
+          <span class="notch notch-left"></span>
+          <span class="dash-line"></span>
+          <span class="notch notch-right"></span>
+        </div>
+
+        <div class="ticket-stub">
+          <div class="stub-col">
+            <span class="stub-label">DATE &amp; TIME</span>
+            <strong class="stub-val">2027. 04. 24 (토)<br />오후 5시 – 9시</strong>
+          </div>
+          <div class="stub-col">
+            <span class="stub-label">PLACE</span>
+            <strong class="stub-val">하남 누아주가든</strong>
+          </div>
+          <div class="stub-col">
+            <span class="stub-label">DRESS CODE</span>
+            <strong class="stub-val">봄날의 편한 옷차림</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 01: 감사의 편지 (맞춤 편지 + 진심 에세이)
+         ========================================================= -->
+    <section class="section essay-section reveal" aria-labelledby="greeting-title">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <div class="chapter-titles">
+          <p class="section-eyebrow">CHAPTER 01 · THANK YOU</p>
+          <h2 class="section-title" id="greeting-title">고마운 당신께 드리는 편지</h2>
+        </div>
+      </div>
+
+      <!-- 받는 사람별 맞춤 감사 편지 카드 (?to=이름 으로 개인화) -->
+      <article class="personal-letter-card" id="personalLetterCard">
+        <p class="letter-to" id="letterTo">소중한 당신께</p>
+        <p class="letter-body" id="letterBody">
+          바쁜 일상 속에서도 늘 저희를 응원하고<br />
+          아껴주셔서 진심으로 감사합니다.<br /><br />
+          당신이 곁에 있어주셨기에<br />
+          두 사람이 여기까지 올 수 있었습니다.
+        </p>
+        <p class="letter-sign">— 장영배 · 문나라 올림</p>
+      </article>
+
+      <div class="essay-body">
+        <p>
+          살아오며 마주한 크고 작은 순간들마다<br />
+          저희 곁을 따뜻하게 지켜주신 분들이 계셨기에<br />
+          두 사람이 오늘의 자리에 설 수 있었습니다.
+        </p>
+        <p>
+          형식적인 예식보다, 정말 아끼고 고마운 분들을<br />
+          봄날의 작은 정원에 모시고<br />
+          따뜻한 식사 한 끼 대접하며<br />
+          직접 <strong>“그동안 정말 고마웠습니다”</strong>라고<br />
+          인사드리는 자리를 만들고 싶었습니다.
+        </p>
+        <p>
+          편안한 마음으로 오셔서 함께 웃고 이야기 나누며<br />
+          저희의 새로운 시작을 축복해 주시면<br />
+          더없는 기쁨이겠습니다.
+        </p>
+      </div>
+
+      <div class="parents-block">
+        <p>
+          <strong>장길환 · 김영자</strong><span>의 아들</span> <strong>장영배</strong>
+        </p>
+        <p>
+          <strong>문철주 · <em class="late-mark">故</em>전은아</strong><span>의 딸</span> <strong>문나라</strong>
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 02: 가로로 넘기는 필름 사진첩 (스토리북)
+         ========================================================= -->
+    <section class="section film-gallery-section reveal" aria-labelledby="gallery-title">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <div class="chapter-titles">
+          <p class="section-eyebrow">CHAPTER 02 · OUR FILM</p>
+          <h2 class="section-title" id="gallery-title">우리가 걸어온 계절</h2>
+        </div>
+      </div>
+
+      <p class="section-desc align-left">
+        옆으로 넘겨 보시거나,<br />
+        사진을 터치하면 크게 확대됩니다.
+      </p>
+
+      <div class="film-strip-wrap">
+        <div class="film-strip" id="galleryGrid" aria-label="웨딩 사진첩"></div>
+      </div>
+      <div class="film-hint" aria-hidden="true">
+        <span>← 옆으로 밀어 넘겨보세요 →</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 03: 작은 정원에서 함께하는 시간 + 꽃잎 답장 인터랙션
+         ========================================================= -->
+    <section class="section garden-guide-section reveal" aria-labelledby="garden-title">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <div class="chapter-titles">
+          <p class="section-eyebrow">CHAPTER 03 · THE GARDEN</p>
+          <h2 class="section-title" id="garden-title">작은 정원에서 함께하는 시간</h2>
+        </div>
+      </div>
+
+      <div class="timeline-list">
+        <div class="timeline-item">
+          <span class="timeline-step">01</span>
+          <div class="timeline-content">
+            <span class="timeline-time">PM 5:00 – 6:00</span>
+            <h3>반가운 손님맞이</h3>
+            <p>
+              먼저 오셔서 정원을 거닐며<br />
+              두 사람과 반갑게 인사 나누고<br />
+              여유롭게 사진도 남겨보세요.
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-step">02</span>
+          <div class="timeline-content">
+            <span class="timeline-time">PM 6:00</span>
+            <h3>작은 서약과 본식</h3>
+            <p>
+              노을이 물드는 정원에서<br />
+              두 사람의 약속과 여러분께 전하는<br />
+              감사의 마음을 나눕니다.
+            </p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-step">03</span>
+          <div class="timeline-content">
+            <span class="timeline-time">본식 후 – PM 9:00</span>
+            <h3>정원에서의 저녁 식사</h3>
+            <p>
+              하남 누아주가든의 밤빛 아래,<br />
+              정성껏 준비한 식사와 함께<br />
+              오래도록 이야기 나누어요.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="garden-notice-box">
+        <div class="notice-row">
+          <span class="notice-tag">옷차림 안내</span>
+          <p>
+            격식 차린 정장보다 봄날 야외 정원에 어울리는<br />
+            편하고 따뜻한 옷차림으로 와주세요.<br /><br />
+            야외 잔디와 저녁 공기를 고려해<br />
+            편한 신발과 가벼운 겉옷을 추천드립니다.
+          </p>
+        </div>
+        <div class="notice-row">
+          <span class="notice-tag">초대의 마음</span>
+          <p>
+            정말 아끼는 가족과 가까운 분들만 모시는<br />
+            소규모 자리입니다.<br /><br />
+            편하게 식사하시고<br />
+            오래 머물다 가셨으면 좋겠습니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- 인터랙티브 감사 버튼 (봄날 꽃잎 흩날림) -->
+      <div class="rsvp-petal-box">
+        <p class="rsvp-petal-lead">
+          아래 버튼을 터치해 두 사람에게<br />
+          따뜻한 축하의 마음을 전해보세요
+        </p>
+        <button type="button" class="btn-garden-petal" id="petalTriggerBtn">
+          <span class="btn-shimmer" aria-hidden="true"></span>
+          <span class="btn-petal-text"><span aria-hidden="true">✿</span> 4월 24일, 정원에서 만나요</span>
+        </button>
+        <p class="rsvp-petal-reply" id="petalReply" aria-live="polite">
+          버튼을 터치하면 봄날의 꽃잎이 흩날립니다
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         APPENDIX: 안내 부록 (달력·디데이 / 오시는 길 / 마음 전하실 곳)
+         ========================================================= -->
+    <div class="appendix-banner" aria-hidden="true">
+      <span>APPENDIX · 예식 안내</span>
+    </div>
+
+    <!-- 달력 & 디데이 -->
+    <section class="section calendar-section reveal" aria-labelledby="calendar-title">
+      <p class="section-eyebrow">APPENDIX 01 · CALENDAR &amp; D-DAY</p>
+      <h2 class="section-title" id="calendar-title">함께 만나는 날</h2>
+      <p class="calendar-month-label" id="calendarMonthLabel">2027. 04</p>
+
+      <div class="mini-calendar" role="grid" aria-label="예식 달력">
+        <div class="calendar-weekdays" role="row">
+          <span class="sun" role="columnheader">일</span>
+          <span role="columnheader">월</span>
+          <span role="columnheader">화</span>
+          <span role="columnheader">수</span>
+          <span role="columnheader">목</span>
+          <span role="columnheader">금</span>
+          <span class="sat" role="columnheader">토</span>
+        </div>
+        <div class="calendar-days" id="calendarDays"></div>
+      </div>
+
+      <div class="dday-card" aria-live="polite">
+        <p class="dday-summary" id="ddaySummary">
+          장영배 ♥ 문나라의 결혼식이 <strong id="ddayBadge">D-0</strong> 남았습니다.
+        </p>
+        <div class="countdown-grid" id="countdownGrid">
+          <div class="countdown-item">
+            <span class="countdown-num" id="cdDays">00</span>
+            <span class="countdown-unit">DAYS</span>
+          </div>
+          <span class="countdown-sep">:</span>
+          <div class="countdown-item">
+            <span class="countdown-num" id="cdHours">00</span>
+            <span class="countdown-unit">HOURS</span>
+          </div>
+          <span class="countdown-sep">:</span>
+          <div class="countdown-item">
+            <span class="countdown-num" id="cdMinutes">00</span>
+            <span class="countdown-unit">MIN</span>
+          </div>
+          <span class="countdown-sep">:</span>
+          <div class="countdown-item">
+            <span class="countdown-num" id="cdSeconds">00</span>
+            <span class="countdown-unit">SEC</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 오시는 길 -->
+    <section class="section location-section reveal" aria-labelledby="location-title">
+      <p class="section-eyebrow">APPENDIX 02 · LOCATION</p>
+      <h2 class="section-title" id="location-title">정원으로 오시는 길</h2>
+
+      <div class="venue-card">
+        <h3 class="venue-name" id="venueName">하남 누아주가든</h3>
+        <p class="venue-address" id="venueAddress">경기도 하남시 미사동로40번길 229</p>
+        <p class="venue-tel">지번: 미사동 124-5 · Tel. 070-4610-2480</p>
+        <button type="button" class="btn-outline copy-address-btn" id="copyAddressBtn">
+          주소 복사하기
+        </button>
+      </div>
+
+      <div class="map-preview-box">
+        <a
+          id="mapPreviewLink"
+          class="map-image-link"
+          href="https://map.naver.com/p/search/%ED%95%98%EB%82%A8%20%EB%88%84%EC%95%84%EC%A3%BC%EA%B0%80%EB%93%A0"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="네이버 지도에서 하남 누아주가든 크게 보기"
+        >
+          <img
+            src="images/naver-map.jpg"
+            alt="하남 누아주가든 네이버 지도 (미사역 인근)"
+            class="map-image"
+          />
+          <span class="map-open-badge">네이버 지도로 보기 ↗</span>
+        </a>
+      </div>
+
+      <div class="map-actions">
+        <a id="naverMapLink" class="map-btn" target="_blank" rel="noopener noreferrer">
+          <span class="map-dot naver">N</span>네이버 지도
+        </a>
+        <a id="kakaoMapLink" class="map-btn" target="_blank" rel="noopener noreferrer">
+          <span class="map-dot kakao">K</span>카카오맵
+        </a>
+        <a id="tmapLink" class="map-btn" target="_blank" rel="noopener noreferrer">
+          <span class="map-dot tmap">T</span>티맵
+        </a>
+      </div>
+
+      <div class="transport-info">
+        <div class="transport-item">
+          <h4>지하철 &amp; 셔틀 안내</h4>
+          <p>
+            5호선 미사역 4번 출구 앞 셔틀버스 운행<br />
+            (20분 간격 배차 · 차량 약 15분 소요)
+          </p>
+        </div>
+        <div class="transport-item">
+          <h4>자가용 &amp; 내비게이션</h4>
+          <p>
+            내비게이션에 '누아주가든' 또는<br />
+            '하남시 미사동로40번길 229' 검색
+          </p>
+        </div>
+        <div class="transport-item">
+          <h4>주차 안내</h4>
+          <p>
+            내부·외부 주차장 약 100여 대 무료 주차<br />
+            (대절버스 주차 가능)
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 마음 전하실 곳 -->
+    <section class="section account-section reveal" aria-labelledby="account-title">
+      <p class="section-eyebrow">APPENDIX 03 · HEARTFELT</p>
+      <h2 class="section-title" id="account-title">마음 전하실 곳</h2>
+      <p class="section-desc">
+        와주셔서 함께 웃고 식사해 주시는 것만으로<br />
+        저희에게는 이미 차고 넘치는 선물입니다.<br /><br />
+        부득이 참석이 어려워 마음을 전하고 싶으신<br />
+        분들을 위해 조심스레 계좌번호를 남겨둡니다.
+      </p>
+
+      <div class="accordion-group">
+        <!-- 신랑측 아코디언 -->
+        <div class="accordion-item">
+          <button
+            type="button"
+            class="accordion-trigger"
+            aria-expanded="false"
+            aria-controls="groom-accounts"
+          >
+            <span>신랑측 계좌번호</span>
+            <span class="accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="accordion-panel" id="groom-accounts" hidden>
+            <div class="account-row">
+              <div class="account-info">
+                <p class="account-holder">신랑 <strong>장영배</strong></p>
+                <p class="account-number">우리은행 1002-000-000000</p>
+              </div>
+              <button
+                type="button"
+                class="btn-copy"
+                data-copy="1002-000-000000"
+                data-label="신랑 계좌번호"
+              >
+                복사
+              </button>
+            </div>
+            <div class="account-row">
+              <div class="account-info">
+                <p class="account-holder">아버지 <strong>장길환</strong></p>
+                <p class="account-number">국민은행 000000-00-000000</p>
+              </div>
+              <button
+                type="button"
+                class="btn-copy"
+                data-copy="000000-00-000000"
+                data-label="신랑측 아버지 계좌번호"
+              >
+                복사
+              </button>
+            </div>
+            <div class="account-row">
+              <div class="account-info">
+                <p class="account-holder">어머니 <strong>김영자</strong></p>
+                <p class="account-number">농협은행 000-0000-0000-00</p>
+              </div>
+              <button
+                type="button"
+                class="btn-copy"
+                data-copy="000-0000-0000-00"
+                data-label="신랑측 어머니 계좌번호"
+              >
+                복사
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 신부측 아코디언 -->
+        <div class="accordion-item">
+          <button
+            type="button"
+            class="accordion-trigger"
+            aria-expanded="false"
+            aria-controls="bride-accounts"
+          >
+            <span>신부측 계좌번호</span>
+            <span class="accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="accordion-panel" id="bride-accounts" hidden>
+            <div class="account-row">
+              <div class="account-info">
+                <p class="account-holder">신부 <strong>문나라</strong></p>
+                <p class="account-number">신한은행 110-000-000000</p>
+              </div>
+              <button
+                type="button"
+                class="btn-copy"
+                data-copy="110-000-000000"
+                data-label="신부 계좌번호"
+              >
+                복사
+              </button>
+            </div>
+            <div class="account-row">
+              <div class="account-info">
+                <p class="account-holder">아버지 <strong>문철주</strong></p>
+                <p class="account-number">하나은행 000-000000-00000</p>
+              </div>
+              <button
+                type="button"
+                class="btn-copy"
+                data-copy="000-000000-00000"
+                data-label="신부측 아버지 계좌번호"
+              >
+                복사
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="invitation-footer">
+      <p class="footer-names">장영배 &amp; 문나라</p>
+      <p class="footer-note">함께해 주시는 모든 걸음에 깊이 감사드립니다.</p>
+    </footer>
+  </main>
+
+  <!-- 갤러리 모달 (라이트박스) -->
+  <div
+    class="gallery-modal"
+    id="galleryModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalCaption"
+    hidden
+  >
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-content">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="닫기">
+        &times;
+      </button>
+      <div class="modal-image-wrap" id="modalImageWrap">
+        <img id="modalImage" src="" alt="" />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="modal-nav" id="modalPrevBtn" aria-label="이전 사진">
+          &#8592;
+        </button>
+        <div class="modal-meta">
+          <p class="modal-caption" id="modalCaption"></p>
+          <span class="modal-counter" id="modalCounter">1 / 9</span>
+        </div>
+        <button type="button" class="modal-nav" id="modalNextBtn" aria-label="다음 사진">
+          &#8594;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
