@@ -3,10 +3,10 @@
   --bg-paper: #faf7f2;
   --bg-card: #f2ece3;
   --bg-white: #ffffff;
-  --ink: #2c2723;
-  --ink-secondary: #635b52;
-  --ink-muted: #968d82;
-  --accent: #8c765c;
+  --ink: #4a3e33;
+  --ink-secondary: #6f6052;
+  --ink-muted: #9c8e7e;
+  --accent: #8a6f4e;
   --accent-light: #dfd6c8;
   --gold-bright: #d6bc96;
   --border-subtle: #e5ded3;
@@ -349,7 +349,7 @@ img {
   font-style: italic;
   font-size: 1.95rem;
   font-weight: 500;
-  color: var(--ink);
+  color: #6b563f;
   letter-spacing: 0.04em;
   margin-bottom: 14px;
 }
