@@ -345,11 +345,13 @@ img {
 }
 
 .gate-recipient {
-  font-size: 1.56rem;
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.95rem;
   font-weight: 500;
   color: var(--ink);
   letter-spacing: 0.04em;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .gate-sub {
