@@ -1070,7 +1070,8 @@ img {
 .venue-card { margin: 14px 0 22px; }
 .venue-name { font-size: 1.08rem; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
 .venue-address { font-size: 0.88rem; color: var(--ink-secondary); }
-.venue-tel { font-size: 0.82rem; color: var(--ink-muted); margin: 2px 0 16px; }
+.venue-tel { font-size: 0.82rem; color: var(--ink-muted); margin: 2px 0 8px; }
+.wreath-notice { font-size: 0.8rem; color: var(--accent); margin-bottom: 18px; }
 
 .btn-outline {
   display: inline-block;
