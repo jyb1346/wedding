@@ -393,7 +393,10 @@
       const politeName = hasHonorific ? toParam : `${toParam} 님`;
       const greetingTitle = custom ? custom.to : `${politeName}께`;
 
-      if (envelopeToEl) envelopeToEl.textContent = greetingTitle;
+      if (envelopeToEl) {
+        envelopeToEl.textContent = greetingTitle;
+        envelopeToEl.hidden = false;
+      }
       if (customGreetingLine) {
         customGreetingLine.textContent = greetingTitle;
         customGreetingLine.hidden = false;
