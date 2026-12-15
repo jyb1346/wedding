@@ -796,185 +796,35 @@ img {
 }
 
 /* =========================================================
-   TICKET: 개인 맞춤 정원 초대권 (ADMIT ONE)
-   ========================================================= */
-.ticket-section {
-  padding: 36px 24px 12px;
-}
-
-.garden-ticket {
-  background-color: var(--bg-white);
-  border: 1px solid var(--border-subtle);
-  box-shadow: 0 12px 30px rgba(72, 58, 42, 0.07);
-  position: relative;
-}
-
-.ticket-main {
-  padding: 22px 22px 18px;
-  text-align: left;
-}
-
-.ticket-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-editorial);
-  font-size: 0.64rem;
-  letter-spacing: 0.13em;
-  color: var(--accent);
-  padding-bottom: 12px;
-  margin-bottom: 16px;
-  border-bottom: 1px solid var(--border-subtle);
-  white-space: nowrap;
-}
-
-.ticket-guest-label {
-  font-family: var(--font-editorial);
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
-  color: var(--ink-muted);
-  margin-bottom: 4px;
-}
-
-.ticket-guest-name {
-  font-size: 1.48rem;
-  font-weight: 500;
-  color: var(--ink);
-  margin-bottom: 10px;
-}
-
-.ticket-subtitle {
-  font-size: 0.84rem;
-  color: var(--ink-secondary);
-  line-height: 1.85;
-}
-
-.ticket-perforation {
-  position: relative;
-  height: 20px;
-  display: flex;
-  align-items: center;
-}
-
-.ticket-perforation .dash-line {
-  width: 100%;
-  border-top: 1.5px dashed var(--border-subtle);
-}
-
-.ticket-perforation .notch {
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background-color: var(--bg-paper);
-  border: 1px solid var(--border-subtle);
-}
-
-.ticket-perforation .notch-left { left: -11px; }
-.ticket-perforation .notch-right { right: -11px; }
-
-.ticket-stub {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px 14px;
-  padding: 16px 20px 18px;
-  background-color: #f4efe6;
-  text-align: left;
-}
-
-.stub-col-full {
-  grid-column: 1 / -1;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(140, 118, 92, 0.16);
-}
-
-.stub-label {
-  display: block;
-  font-family: var(--font-editorial);
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
-  color: var(--ink-muted);
-  margin-bottom: 3px;
-}
-
-.stub-val {
-  display: block;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-/* =========================================================
-   공통 섹션 & 에디토리얼 챕터 헤더
+   공통 섹션 & 미니멀 구분선
    ========================================================= */
 .section {
-  padding: 52px 26px;
+  padding: 48px 26px;
   text-align: center;
 }
 
-.chapter-header {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  gap: 14px;
-  text-align: left;
-  padding-bottom: 16px;
-  margin-bottom: 24px;
+.minimal-divider {
+  width: 36px;
+  height: 1px;
+  background-color: var(--accent-light);
+  margin: 4px auto;
 }
-
-.chapter-header::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #8c765c 0%, #c8b69d 65%, rgba(229, 222, 211, 0.5) 100%);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
-}
-
-.reveal.is-visible .chapter-header::after {
-  transform: scaleX(1);
-}
-
-.reveal .chapter-num {
-  opacity: 0;
-  transform: translateX(-14px);
-  transition: opacity 0.7s ease 0.05s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
-}
-
-.reveal.is-visible .chapter-num {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.chapter-num {
-  font-family: var(--font-editorial);
-  font-size: 2.4rem;
-  line-height: 0.88;
-  font-weight: 400;
-  color: var(--accent);
-}
-
-.chapter-titles { flex: 1; }
 
 .section-eyebrow {
   font-family: var(--font-editorial);
   font-size: 0.7rem;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   color: var(--accent);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
   text-transform: uppercase;
 }
 
 .section-title {
-  font-size: 1.3rem;
+  font-size: 1.24rem;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
   color: var(--ink);
+  margin-bottom: 18px;
 }
 
 .section-desc {
@@ -984,11 +834,9 @@ img {
   line-height: 1.88;
 }
 
-.section-desc.align-left { text-align: left; }
-
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(24px);
   transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -999,70 +847,42 @@ img {
 }
 
 /* 요소별 순차(Stagger) 등장 모션 */
-.reveal .personal-letter-card,
 .reveal .essay-body p,
 .reveal .parents-block,
 .reveal .timeline-item,
-.reveal .garden-notice-box,
-.reveal .rsvp-petal-box {
+.reveal .garden-notice-box {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(20px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reveal.is-visible .personal-letter-card { opacity: 1; transform: translateY(0); transition-delay: 0.14s; }
-.reveal.is-visible .essay-body p:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.28s; }
-.reveal.is-visible .essay-body p:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.48s; }
-.reveal.is-visible .essay-body p:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.68s; }
-.reveal.is-visible .parents-block { opacity: 1; transform: translateY(0); transition-delay: 0.84s; }
+.reveal.is-visible .essay-body p:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.14s; }
+.reveal.is-visible .essay-body p:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.32s; }
+.reveal.is-visible .essay-body p:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.5s; }
+.reveal.is-visible .parents-block { opacity: 1; transform: translateY(0); transition-delay: 0.66s; }
 
-.reveal.is-visible .timeline-item:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.14s; }
-.reveal.is-visible .timeline-item:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.34s; }
-.reveal.is-visible .timeline-item:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.54s; }
-.reveal.is-visible .garden-notice-box { opacity: 1; transform: translateY(0); transition-delay: 0.72s; }
-.reveal.is-visible .rsvp-petal-box { opacity: 1; transform: translateY(0); transition-delay: 0.86s; }
+.reveal.is-visible .timeline-item:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.12s; }
+.reveal.is-visible .timeline-item:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.28s; }
+.reveal.is-visible .timeline-item:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.44s; }
+.reveal.is-visible .garden-notice-box { opacity: 1; transform: translateY(0); transition-delay: 0.58s; }
 
 /* =========================================================
-   CHAPTER 01: 감사의 편지 & 에세이
+   인사말 (B안: 네모 박스 없이 단정한 본문)
    ========================================================= */
-.personal-letter-card {
-  background-color: var(--bg-white);
-  border-left: 3px solid var(--accent);
-  border-top: 1px solid var(--border-subtle);
-  border-right: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
-  padding: 22px 20px;
-  margin-bottom: 28px;
-  text-align: left;
-  box-shadow: 0 8px 22px rgba(72, 58, 42, 0.05);
-}
-
-.letter-to {
-  font-size: 1.02rem;
-  font-weight: 600;
-  color: var(--ink);
-  margin-bottom: 10px;
-}
-
-.letter-body {
-  font-size: 0.88rem;
-  color: var(--ink-secondary);
-  line-height: 1.92;
-  margin-bottom: 14px;
-}
-
-.letter-sign {
-  text-align: right;
-  font-size: 0.82rem;
+.custom-greeting-line {
+  font-size: 0.96rem;
+  font-weight: 500;
   color: var(--accent);
+  margin: 10px 0 18px;
 }
 
 .essay-body {
-  text-align: left;
-  font-size: 0.92rem;
+  text-align: center;
+  font-size: 0.91rem;
   color: var(--ink-secondary);
-  line-height: 2.02;
+  line-height: 2.05;
+  margin-top: 14px;
   margin-bottom: 32px;
 }
 
@@ -1085,7 +905,7 @@ img {
 .late-mark { font-style: normal; font-size: 0.84em; margin-right: 2px; font-weight: 400; }
 
 /* =========================================================
-   CHAPTER 02: 가로 스크롤 필름 사진첩
+   가로 스크롤 사진첩 (멘트 없이 사진만 깔끔하게)
    ========================================================= */
 .film-gallery-section { padding-bottom: 40px; }
 .film-strip-wrap { margin: 0 -26px; }
@@ -1107,8 +927,7 @@ img {
   scroll-snap-align: center;
   background-color: var(--bg-white);
   border: 1px solid var(--border-subtle);
-  padding: 10px 10px 14px;
-  text-align: left;
+  padding: 8px;
   box-shadow: 0 10px 26px rgba(72, 58, 42, 0.08);
   transition: transform 0.28s ease;
 }
@@ -1120,57 +939,27 @@ img {
   aspect-ratio: 4 / 3.4;
   overflow: hidden;
   background-color: var(--bg-card);
-  margin-bottom: 10px;
 }
 
 .film-photo-box img { width: 100%; height: 100%; object-fit: cover; }
 
-.film-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-}
-
-.film-caption { font-size: 0.84rem; color: var(--ink); }
-.film-index { font-family: var(--font-editorial); font-size: 0.8rem; color: var(--accent); letter-spacing: 0.1em; }
 .film-hint { margin-top: 6px; font-size: 0.76rem; color: var(--ink-muted); letter-spacing: 0.04em; }
 
 /* =========================================================
-   CHAPTER 03: 스몰웨딩 타임라인 & 꽃잎 답장
+   예식 순서 & 옷차림 안내 (간결하게)
    ========================================================= */
 .timeline-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-bottom: 24px;
+  gap: 18px;
+  margin-bottom: 28px;
   text-align: left;
+  padding-left: 14px;
+  border-left: 1px solid var(--accent-light);
 }
 
 .timeline-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 16px 18px;
-  background-color: var(--bg-white);
-  border: 1px solid var(--border-subtle);
-}
-
-.timeline-step {
-  flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background-color: var(--bg-card);
-  border: 1px solid var(--accent-light);
-  color: var(--accent);
-  font-family: var(--font-editorial);
-  font-size: 0.86rem;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 2px;
+  padding: 4px 0 4px 6px;
 }
 
 .timeline-time {
@@ -1179,24 +968,18 @@ img {
   font-size: 0.78rem;
   letter-spacing: 0.08em;
   color: var(--accent);
-  margin-bottom: 2px;
+  margin-bottom: 3px;
 }
 
-.timeline-content h3 { font-size: 0.94rem; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
-.timeline-content p { font-size: 0.84rem; color: var(--ink-secondary); line-height: 1.8; }
+.timeline-item h3 { font-size: 0.94rem; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.timeline-item p { font-size: 0.84rem; color: var(--ink-secondary); line-height: 1.82; }
 
 .garden-notice-box {
   text-align: left;
   background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  padding: 18px 20px;
-  margin-bottom: 28px;
-}
-
-.notice-row + .notice-row {
-  margin-top: 14px;
-  padding-top: 14px;
   border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 20px 20px;
 }
 
 .notice-tag {
@@ -1204,105 +987,18 @@ img {
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--accent);
-  background-color: var(--bg-white);
-  border: 1px solid var(--accent-light);
-  padding: 2px 10px;
   margin-bottom: 6px;
+  letter-spacing: 0.04em;
 }
 
-.notice-row p { font-size: 0.84rem; color: var(--ink-secondary); line-height: 1.82; }
-
-.rsvp-petal-box {
-  padding: 26px 20px;
-  background-color: var(--bg-white);
-  border: 1px solid var(--border-subtle);
-  text-align: center;
-}
-
-.rsvp-petal-lead { font-size: 0.88rem; color: var(--ink-secondary); margin-bottom: 14px; }
-
-.btn-garden-petal {
-  position: relative;
-  overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 13px 26px;
-  background-color: var(--ink);
-  color: #faf7f2;
-  font-size: 0.9rem;
-  font-weight: 500;
-  border-radius: 999px;
-  box-shadow: 0 8px 20px rgba(44, 39, 35, 0.18);
-  animation: petalBtnFloat 2.6s ease-in-out infinite;
-  transition: transform 0.2s ease;
-}
-
-.btn-garden-petal:hover { transform: translateY(-2px); }
-.btn-garden-petal:active { transform: scale(0.96); }
-
-.btn-petal-text {
-  position: relative;
-  z-index: 2;
-}
-
-.btn-shimmer {
-  position: absolute;
-  top: -20%;
-  left: -80%;
-  width: 48%;
-  height: 140%;
-  background: linear-gradient(
-    115deg,
-    transparent 0%,
-    rgba(232, 212, 180, 0.36) 50%,
-    transparent 100%
-  );
-  transform: skewX(-20deg);
-  animation: btnShimmerSweep 3.2s ease-in-out infinite;
-  z-index: 1;
-}
-
-@keyframes btnShimmerSweep {
-  0%, 58% { left: -80%; }
-  100% { left: 140%; }
-}
-
-@keyframes petalBtnFloat {
-  0%, 100% { box-shadow: 0 8px 20px rgba(44, 39, 35, 0.16), 0 0 0 0 rgba(140, 118, 92, 0.32); }
-  50% { box-shadow: 0 10px 24px rgba(44, 39, 35, 0.22), 0 0 0 6px rgba(140, 118, 92, 0); }
-}
-
-.rsvp-petal-reply {
-  min-height: 1.4em;
-  margin-top: 14px;
-  font-size: 0.84rem;
-  color: var(--accent);
-  line-height: 1.65;
-}
-
-/* =========================================================
-   APPENDIX: 부록 배너 · 달력 · 오시는 길 · 마음 전하실 곳
-   ========================================================= */
-.appendix-banner {
-  background-color: var(--bg-card);
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
-  padding: 12px 26px;
-  text-align: center;
-  font-family: var(--font-editorial);
-  font-size: 0.74rem;
-  letter-spacing: 0.24em;
-  color: var(--accent);
-}
+.garden-notice-box p { font-size: 0.84rem; color: var(--ink-secondary); line-height: 1.85; }
 
 .calendar-month-label {
   font-family: var(--font-editorial);
   font-size: 1.5rem;
   letter-spacing: 0.12em;
   color: var(--ink);
-  margin: 10px 0 20px;
+  margin: 0 0 20px;
 }
 
 .mini-calendar {

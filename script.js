@@ -385,9 +385,7 @@
     const openGateBtn = document.getElementById("openGateBtn");
     const skipGateBtn = document.getElementById("skipGateBtn");
     const envelopeToEl = document.getElementById("envelopeTo");
-    const ticketGuestEl = document.getElementById("ticketGuestName");
-    const letterToEl = document.getElementById("letterTo");
-    const letterBodyEl = document.getElementById("letterBody");
+    const customGreetingLine = document.getElementById("customGreetingLine");
 
     if (toParam) {
       const custom = PERSONAL_MESSAGES[toParam];
@@ -396,18 +394,9 @@
       const greetingTitle = custom ? custom.to : `${politeName}께`;
 
       if (envelopeToEl) envelopeToEl.textContent = greetingTitle;
-      if (ticketGuestEl) ticketGuestEl.textContent = politeName;
-      if (letterToEl) letterToEl.textContent = greetingTitle;
-
-      if (custom && letterBodyEl) {
-        letterBodyEl.innerHTML = custom.body.replace(/\n/g, "<br />");
-      } else if (letterBodyEl) {
-        letterBodyEl.innerHTML =
-          `${politeName}, 바쁜 일상 속에서도 늘 따뜻한 마음으로<br />` +
-          `저희를 응원하고 아껴주셔서 진심으로 고맙습니다.<br /><br />` +
-          `보내주신 격려 덕분에 두 사람이<br />` +
-          `오늘의 자리에 설 수 있었습니다.<br />` +
-          `봄날의 작은 정원에서 직접 인사를 올리고 싶습니다.`;
+      if (customGreetingLine) {
+        customGreetingLine.textContent = greetingTitle;
+        customGreetingLine.hidden = false;
       }
     }
 
@@ -583,14 +572,14 @@
   }
 
   // =========================================================
-  // 5. 필름 사진첩 갤러리 및 모달(라이트박스)
+  // 5. 사진첩 갤러리 및 모달(라이트박스)
   // =========================================================
   const GALLERY_ITEMS = [
-    { src: "images/photo1.jpg?v=5", caption: "억새 바람 부는 제주의 언덕", pos: "center 55%" },
-    { src: "images/photo2.jpg?v=5", caption: "작은 촛불 앞에서 나눈 축하", pos: "center 45%" },
-    { src: "images/photo3.jpg?v=5", caption: "고궁의 밤, 나란히 걸은 산책", pos: "center 48%" },
-    { src: "images/photo4.jpg?v=6", caption: "에메랄드빛 바다 위에서", pos: "center 58%" },
-    { src: "images/photo5.jpg?v=5", caption: "푸른 바닷속 함께 헤엄친 날", pos: "center 35%" }
+    { src: "images/photo1.jpg?v=7", pos: "center 55%" },
+    { src: "images/photo2.jpg?v=7", pos: "center 45%" },
+    { src: "images/photo3.jpg?v=7", pos: "center 48%" },
+    { src: "images/photo4.jpg?v=7", pos: "center 58%" },
+    { src: "images/photo5.jpg?v=7", pos: "center 35%" }
   ];
 
   function initGallery() {
@@ -601,7 +590,6 @@
     const modalPrevBtn = document.getElementById("modalPrevBtn");
     const modalNextBtn = document.getElementById("modalNextBtn");
     const modalImage = document.getElementById("modalImage");
-    const modalCaption = document.getElementById("modalCaption");
     const modalCounter = document.getElementById("modalCounter");
     const modalImageWrap = document.getElementById("modalImageWrap");
 
@@ -614,33 +602,19 @@
       const card = document.createElement("button");
       card.type = "button";
       card.className = "film-card";
-      card.setAttribute("aria-label", `${item.caption} 크게 보기`);
+      card.setAttribute("aria-label", `사진 ${index + 1} 크게 보기`);
 
       const photoBox = document.createElement("div");
       photoBox.className = "film-photo-box";
 
       const img = document.createElement("img");
       img.src = item.src;
-      img.alt = item.caption;
+      img.alt = `장영배 문나라 사진 ${index + 1}`;
       img.loading = "lazy";
       if (item.pos) img.style.objectPosition = item.pos;
 
-      const meta = document.createElement("div");
-      meta.className = "film-meta";
-
-      const cap = document.createElement("span");
-      cap.className = "film-caption";
-      cap.textContent = item.caption;
-
-      const idx = document.createElement("span");
-      idx.className = "film-index";
-      idx.textContent = String(index + 1).padStart(2, "0");
-
       photoBox.appendChild(img);
-      meta.appendChild(cap);
-      meta.appendChild(idx);
       card.appendChild(photoBox);
-      card.appendChild(meta);
 
       card.addEventListener("click", () => openModal(index));
       gridEl.appendChild(card);
@@ -649,8 +623,7 @@
     function updateModalView() {
       const item = GALLERY_ITEMS[currentIndex];
       modalImage.src = item.src;
-      modalImage.alt = item.caption;
-      modalCaption.textContent = item.caption;
+      modalImage.alt = `장영배 문나라 사진 ${currentIndex + 1}`;
       modalCounter.textContent = `${currentIndex + 1} / ${GALLERY_ITEMS.length}`;
     }
 
@@ -760,29 +733,6 @@
     });
   }
 
-  function initPetalInteraction(fx) {
-    const triggerBtn = document.getElementById("petalTriggerBtn");
-    const replyEl = document.getElementById("petalReply");
-    if (!triggerBtn) return;
-
-    const replies = [
-      "따뜻한 축복의 마음을 보내주셔서 고맙습니다.\n4월 24일 봄날의 정원에서 정중히 모시겠습니다 ✿",
-      "발걸음 기다리며 정성껏 준비하겠습니다.\n그날 저녁, 따뜻한 식사와 함께 반갑게 뵙겠습니다.",
-      "보내주신 응원과 마음, 오래도록 잊지 않겠습니다.\n— 장영배 · 문나라 올림"
-    ];
-    let count = 0;
-
-    triggerBtn.addEventListener("click", () => {
-      const rect = triggerBtn.getBoundingClientRect();
-      fx.burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 34, 20);
-
-      if (replyEl) {
-        replyEl.innerHTML = replies[count % replies.length].replace(/\n/g, "<br />");
-        count += 1;
-      }
-    });
-  }
-
   let scrollRevealInitialized = false;
 
   function initScrollReveal() {
@@ -819,7 +769,6 @@
   function initScrollEffects(fx) {
     const progressFill = document.getElementById("readingProgressFill");
     const heroPhoto = document.querySelector(".hero-photo-stage .editorial-svg, .hero-photo-stage .cover-photo");
-    const ticketCard = document.querySelector(".garden-ticket");
     const gateOverlay = document.getElementById("gateOverlay");
     const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -846,18 +795,10 @@
         fx.spawnScrollPetal();
       }
 
-      // 3. 대표 사진 & 초대권 미세 패럴랙스
+      // 3. 대표 사진 미세 패럴랙스
       if (heroPhoto && scrollY < 700) {
         const photoShift = Math.min(18, scrollY * 0.045);
         heroPhoto.style.transform = `translate3d(0, ${photoShift}px, 0) scale(1.04)`;
-      }
-
-      if (ticketCard) {
-        const rect = ticketCard.getBoundingClientRect();
-        const viewCenter = window.innerHeight * 0.5;
-        const dist = (rect.top + rect.height * 0.5 - viewCenter) / window.innerHeight;
-        const ticketShift = Math.max(-10, Math.min(10, dist * 16));
-        ticketCard.style.transform = `translate3d(0, ${ticketShift}px, 0)`;
       }
     }
 
@@ -899,7 +840,6 @@
     const targetDate = new Date(WEDDING_CONFIG.dateTime);
     const fx = createFxEngine();
     initGateAndPersonalLetter(fx);
-    initPetalInteraction(fx);
     initTapEffect(fx);
     renderCalendar(targetDate);
     startCountdown(targetDate);
