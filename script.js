@@ -846,7 +846,6 @@
     initTapEffect(fx);
     renderCalendar(targetDate);
     startCountdown(targetDate);
-    initGallery();
     initLocation();
     initAccounts();
     initScrollEffects(fx);

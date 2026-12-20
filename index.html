@@ -217,26 +217,6 @@
     <div class="minimal-divider" aria-hidden="true"></div>
 
     <!-- =========================================================
-         사진첩 (멘트 없이 사진만 깔끔하게)
-         ========================================================= -->
-    <section class="section film-gallery-section reveal" aria-labelledby="gallery-title">
-      <p class="section-eyebrow">GALLERY</p>
-      <h2 class="section-title" id="gallery-title">우리의 순간</h2>
-      <p class="section-desc">
-        옆으로 넘겨 보시거나, 터치하면 크게 보실 수 있습니다.
-      </p>
-
-      <div class="film-strip-wrap">
-        <div class="film-strip" id="galleryGrid" aria-label="웨딩 사진첩"></div>
-      </div>
-      <div class="film-hint" aria-hidden="true">
-        <span>← 좌우로 넘겨 보실 수 있습니다 →</span>
-      </div>
-    </section>
-
-    <div class="minimal-divider" aria-hidden="true"></div>
-
-    <!-- =========================================================
          예식 순서 & 옷차림 안내 (간결하게)
          ========================================================= -->
     <section class="section garden-guide-section reveal" aria-labelledby="garden-title">
@@ -442,11 +422,13 @@
             <div class="account-row">
               <div class="account-info">
                 <p class="account-holder">신랑 <strong>장영배</strong></p>
+                <p class="account-number">우리은행 1002-000-000000</p>
                 <p class="account-number">신한은행 110-356-944964</p>
               </div>
               <button
                 type="button"
                 class="btn-copy"
+                data-copy="1002-000-000000"
                 data-copy="110-356-944964"
                 data-label="신랑 계좌번호"
               >
@@ -456,11 +438,13 @@
             <div class="account-row">
               <div class="account-info">
                 <p class="account-holder">아버지 <strong>장길환</strong></p>
+                <p class="account-number">국민은행 000000-00-000000</p>
                 <p class="account-number">국민은행 652301-01-420913</p>
               </div>
               <button
                 type="button"
                 class="btn-copy"
+                data-copy="000000-00-000000"
                 data-copy="652301-01-420913"
                 data-label="신랑측 아버지 계좌번호"
               >
@@ -470,11 +454,13 @@
             <div class="account-row">
               <div class="account-info">
                 <p class="account-holder">어머니 <strong>김영자</strong></p>
+                <p class="account-number">농협은행 000-0000-0000-00</p>
                 <p class="account-number">국민은행 489725-92-133707</p>
               </div>
               <button
                 type="button"
                 class="btn-copy"
+                data-copy="000-0000-0000-00"
                 data-copy="489725-92-133707"
                 data-label="신랑측 어머니 계좌번호"
               >
@@ -499,13 +485,29 @@
             <div class="account-row">
               <div class="account-info">
                 <p class="account-holder">신부 <strong>문나라</strong></p>
+                <p class="account-number">신한은행 110-000-000000</p>
                 <p class="account-number">신한은행 110-138-891417</p>
               </div>
               <button
                 type="button"
                 class="btn-copy"
+                data-copy="110-000-000000"
                 data-copy="110-138-891417"
                 data-label="신부 계좌번호"
+              >
+                복사
+              </button>
+            </div>
+            <div class="account-row">
+              <div class="account-info">
+                <p class="account-holder">아버지 <strong>문철주</strong></p>
+                <p class="account-number">하나은행 000-000000-00000</p>
+              </div>
+              <button
+                type="button"
+                class="btn-copy"
+                data-copy="000-000000-00000"
+                data-label="신부측 아버지 계좌번호"
               >
                 복사
               </button>
@@ -521,40 +523,9 @@
     </footer>
   </main>
 
-  <!-- 갤러리 모달 (라이트박스) -->
-  <div
-    class="gallery-modal"
-    id="galleryModal"
-    role="dialog"
-    aria-modal="true"
-    aria-label="사진 크게 보기"
-    hidden
-  >
-    <div class="modal-backdrop" id="modalBackdrop"></div>
-    <div class="modal-content">
-      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="닫기">
-        &times;
-      </button>
-      <div class="modal-image-wrap" id="modalImageWrap">
-        <img id="modalImage" src="" alt="" />
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="modal-nav" id="modalPrevBtn" aria-label="이전 사진">
-          &#8592;
-        </button>
-        <div class="modal-meta">
-          <span class="modal-counter" id="modalCounter">1 / 5</span>
-        </div>
-        <button type="button" class="modal-nav" id="modalNextBtn" aria-label="다음 사진">
-          &#8594;
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- 토스트 알림 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>
